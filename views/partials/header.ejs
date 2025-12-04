@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title != 'undefined' ? title : 'Gabonetako Gutunak' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">🏠 Hasiera</a></li>
+                <% if (locals.userId) { %>
+                    <li><a href="/letters/new">✍️ Idatzi Gutuna</a></li>
+                    <li><a href="/letters/myletters">msg Nire Gutunak</a></li>
+                    <li><a href="/auth/logout" class="btn-logout">Saioa Itxi</a></li>
+                <% } else { %>
+                    <li><a href="/auth/login">Saioa Hasi</a></li>
+                    <li><a href="/auth/register">Erregistratu</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <% if (locals.errors && errors.length > 0) { %>
+            <div class="error-container">
+                <% errors.forEach(function(error) { %>
+                    <p class="error-msg">⚠️ <%= error.msg %></p>
+                <% }) %>
+            </div>
+        <% } %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: "Nire Gutunak" }) %>
+
+<h2>Nire Gutunak 📬</h2>
+
+<% if (letters.length === 0) { %>
+    <p>Oraindik ez duzu gutunik bidali. <a href="/letters/new">Idatzi lehenengoa!</a></p>
+<% } else { %>
+    <div class="letters-grid">
+        <% letters.forEach(letter => { %>
+            <div class="letter-card <%= letter.behaviour %>">
+                <p class="date"><small>📅 <%= letter.date.toLocaleDateString() %></small></p>
+                <p><strong>Portaera:</strong> <%= letter.behaviour %></p>
+                <hr>
+                <p class="message">"<%= letter.message %>"</p>
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

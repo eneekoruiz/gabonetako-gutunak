@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: "Erregistratu" }) %>
+
+<h2>Erregistratu</h2>
+
+<form action="/auth/register" method="POST">
+    <div class="form-group">
+        <label for="name">Izena:</label>
+        <input type="text" id="name" name="name"
+               value="<%= locals.old && old.name ? old.name : '' %>" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Emaila:</label>
+        <input type="email" id="email" name="email"
+               value="<%= locals.old && old.email ? old.email : '' %>" required>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Pasahitza (gutxienez 6 karaktere eta zenbaki bat):</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <div class="form-group">
+        <label for="confirmPassword">Errepikatu Pasahitza:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required>
+    </div>
+
+    <button type="submit">Erregistratu</button>
+</form>
+
+<p>Baduzu kontua? <a href="/auth/login">Saioa hasi hemen</a></p>
+
+<%- include('../partials/footer') %>

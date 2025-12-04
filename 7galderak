@@ -1,0 +1,37 @@
+## 7. Galderak eta Erantzunak
+
+**1. Zergatik erabiltzen dugu express-session bat eta ez aldagai global bat erabiltzailea gordetzeko?**
+
+Aldagai global bat erabiliko bagenu, zerbitzaria martxan dagoen bitartean konektatzen diren erabiltzaile guztiek aldagai horren balio bera ikusi eta partekatuko lukete. Hau da, erabiltzaile batek saioa hasiko balu, bat-batean beste erabiltzaile guztiek ere saio hori hasita edukiko lukete, eta hori segurtasun arazo larria da.
+
+`express-session` erabiliz, aldiz, zerbitzariak erabiltzaile bakoitzarentzat memoria espazio "pribatu" eta bakarra sortzen du (cookie baten bidez identifikatuta). Horrela, bakoitzaren datuak (adibidez, nor dagoen logeatuta) isolatuta mantentzen dira eta ez dira besteenekin nahasten.
+
+**2. Zer abantaila eskaintzen ditu dotenv-ek zure proiektuaren konfigurazioa gordetzeko?**
+
+Bi abantaila nagusi ditu:
+**Segurtasuna:** Datu sentikorrak (adibidez, datu-basearen pasahitzak, API gakoak edo `SESSION_SECRET`) kodetik bereizten ditu. Horrela, proiektua GitHub-era edo beste norabait igotzen badugu, ez ditugu gure sekretuak publikoki erakutsiko (beti ere `.env` fitxategia `.gitignore` zerrendan badago).
+**Malgutasuna:** Ingurune ezberdinetan (garapenean, produkzioan, frogetan...) konfigurazio ezberdinak erabiltzea ahalbidetzen du kodea aldatu beharrik gabe. Nahikoa da ingurune bakoitzean `.env` fitxategia aldatzea.
+
+**3. Inoiz ez baduzu express-validator erabili, zer uste duzu egingo duela gero inplementatuko ditugun formularioetan?**
+
+`express-validator` bitartekari (middleware) bat da, eta gure aplikazioaren "segurtasun atezain" gisa funtzionatuko du. Erabiltzaileak formulario bat bidaltzen duenean, datuak prozesatu aurretik balioztatuko ditu.
+
+Adibidez, ziurtatuko du email eremuan benetako email bat idatzi dela, pasahitzak gutxieneko luzera bat duela, edo derrigorrezko eremuak ez daudela hutsik. Datuak ez badira zuzenak, errorea itzuliko du; horrela, gure datu-basea "zikintzea" saihestuko dugu eta segurtasuna handituko dugu.
+
+4. Galdera eta Erantzuna (README-rako)
+   Zergatik da zerbitzariaren aldeko balidazioa seguruagoa nabigatzailean oinarritutako balidazioa bakarrik baino?
+
+   Nabigatzaileko balidazioa (HTML/JavaScript bidezkoa) erabiltzailearen esperientzia hobetzeko da (berehala abisatzeko), baina ez da segurua. Edozein erabiltzailek desgaitu dezake JavaScript-a, edo tresnak erabili (Postman adibidez) datuak zuzenean zerbitzarira bidaltzeko nabigatzailea saihestuz.
+
+   Zerbitzariaren aldeko balidazioa (express-validator bidezkoa) ezinbestekoa da, hori baita azken defentsa-lerroa. Bertan egiaztatzen ez badugu, datu okerrak edo asmo txarreko kodea (injekzioak) sartu daitezke gure datu-basean, aplikazioa apurtuz edo segurtasuna arriskuan jarriz.
+
+   3. Galderak eta Erantzunak (README-rako)
+   1. Zergatik lotzen dugu gutun bakoitza erabiltzaile batekin? (userId erabiliz) Datuen osotasuna eta jabetza bermatzeko. userId gabe, gutunak "anonimoak" lirateke datu-basean, eta ez genuke jakingo nork idatzi duen zer. Lotura horri esker, aplikazioak "Nire gutunak" bezalako funtzioak eskain ditzake, datu-baseari galdetuz: "Emaidazu X erabiltzailearen IDa duten gutun guztiak".
+
+   2. Zer gertatuko litzateke ibilbide horiek babesten ez baditugu eta edozein erabiltzailek besteren gutunak ikusi edo bidaltzeko aukera izango balu? Segurtasun eta pribatutasun urraketa larria gertatuko litzateke (IDOR - Insecure Direct Object References).
+
+   Pribatutasuna: Edozeinek irakurri ahal izango lituzke beste haurren mezu pribatuak.
+
+   Identitate-lapurreta: Gaizkile batek beste norbaiten izenean gutunak bidal litzake (adibidez, portaera "txarra" jarriz besterik gabe norbait izorratzeko).
+
+   Horregatik da ezinbestekoa isAuthenticated middlewarea eta kontsultetan beti userId: req.session.userId iragazkia erabiltzea.

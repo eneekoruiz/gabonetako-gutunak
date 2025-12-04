@@ -1,0 +1,24 @@
+<%- include('../partials/header', { title: "Gutun Berria" }) %>
+
+<h2>Idatzi Gutuna Olentzerori 📝</h2>
+
+<form action="/letters/new" method="POST">
+    <div class="form-group">
+        <label for="behaviour">Aurten nola portatu zara?</label>
+        <select name="behaviour" id="behaviour">
+            <option value="ona">Oso ondo 😇</option>
+            <option value="tartekoa">Tarteka bihurri... 😐</option>
+            <option value="bihurria">Bihurria izan naiz 😈</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="message">Zure mezua (zer opari nahi dituzu?):</label>
+        <textarea name="message" id="message" rows="5" required minlength="10" maxlength="300"><%= locals.old && old.message ? old.message : '' %></textarea>
+        <small>10 eta 300 karaktere artean.</small>
+    </div>
+
+    <button type="submit">Bidali Gutuna 📮</button>
+</form>
+
+<%- include('../partials/footer') %>

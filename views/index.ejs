@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: "Ongi Etorri" }) %>
+
+<div class="home-container">
+    <h1>Ongi etorri Olentzero eta Mari Domingiren etxera! 🎄</h1>
+    <p>Hemen zure gabonetako gutunak idatzi eta gorde ditzakezu segurtasun osoz.</p>
+
+    <% if (!locals.userId) { %>
+        <div class="actions">
+            <a href="/auth/register" class="button">Erregistratu hasteko</a>
+        </div>
+    <% } else { %>
+        <p>Kaixo berriro! Zer egin nahi duzu gaur?</p>
+        <div class="actions">
+            <a href="/letters/new" class="button">Gutun berria idatzi</a>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
