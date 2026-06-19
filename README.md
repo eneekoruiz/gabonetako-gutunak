@@ -16,6 +16,10 @@ A Basque-language web app for registering, logging in, and writing Christmas let
 - MongoDB
 - EJS
 
+## Architecture
+
+Express middleware and routes receive requests and delegate letter and account operations to controllers. Mongoose models persist data in MongoDB, EJS renders server-side pages, and session middleware protects authenticated flows.
+
 ## Links
 
 - DeepWiki: https://deepwiki.com/eneekoruiz/gabonetako-gutunak
