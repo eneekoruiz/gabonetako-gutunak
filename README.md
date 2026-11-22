@@ -1,25 +1,54 @@
-# Gabonetako Gutunak (Christmas Letters)
+# Gabonetako Gutunak (Cartas Navideñas)
 
-A Basque-language web app for registering, logging in, and writing Christmas letters.
+Aplicación web desarrollada en Node.js, Express y MongoDB con vistas EJS para el registro de usuarios, redacción y gestión de cartas navideñas en euskera.
 
-## What it does
+## Propósito y Valor Técnico
 
-- user authentication with password hashing
-- session-based login state
-- letter creation and history
-- server-rendered pages with EJS
+Proyecto desarrollado para la gestión estructurada de cartas y mensajes navideños con control de acceso por sesión, validación de formularios y almacenamiento persistente.
 
-## Stack
+- **Autenticación y Sesiones:** Registro e inicio de sesión seguros con hashing de contraseñas mediante `bcryptjs` y sesiones de usuario con `express-session`.
+- **Gestión de Contenido (CRUD):** Creación, lectura y edición de cartas personalizadas almacenadas en colecciones de MongoDB a través de modelos Mongoose.
+- **Validación y Seguridad:** Middleware personalizado de validación de entradas (`express-validator`), protección de rutas y saneamiento de datos para evitar inyecciones.
+- **Interfaz en Euskera:** Vistas dinámicas renderizadas en servidor con plantillas EJS y estilos responsive.
 
-- Node.js
-- Express
-- MongoDB
-- EJS
+## Stack Técnico
 
-## Architecture
+- **Backend:** Node.js, Express
+- **Base de Datos:** MongoDB, Mongoose
+- **Vistas & UI:** EJS (Embedded JavaScript templates), CSS3
+- **Seguridad:** `bcryptjs`, `express-session`, `express-validator`, `dotenv`
 
-Express middleware and routes receive requests and delegate letter and account operations to controllers. Mongoose models persist data in MongoDB, EJS renders server-side pages, and session middleware protects authenticated flows.
+## Puesta en Marcha Local
 
-## Links
+### Prerrequisitos
 
-- DeepWiki: https://deepwiki.com/eneekoruiz/gabonetako-gutunak
+- Node.js 18+
+- Instancia local de MongoDB o clúster de MongoDB Atlas
+
+### Instalación
+
+```bash
+git clone https://github.com/eneekoruiz/gabonetako-gutunak.git
+cd gabonetako-gutunak
+npm install
+```
+
+### Configuración
+
+Crear un archivo `.env` en la raíz con las siguientes variables:
+
+```dotenv
+PORT=3000
+MONGODB_URI=mongodb://localhost:27017/gabonetako_gutunak
+SESSION_SECRET=clave_secreta_para_sesiones
+```
+
+### Ejecución
+
+```bash
+# Iniciar servidor en modo producción
+npm start
+
+# Servidor en desarrollo con recarga automática
+npm run dev
+```
